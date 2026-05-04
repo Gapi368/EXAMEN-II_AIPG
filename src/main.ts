@@ -5,6 +5,7 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors();
 
   // Validación global con whitelist
   app.useGlobalPipes(
@@ -17,9 +18,9 @@ async function bootstrap() {
 
   // Swagger
   const config = new DocumentBuilder()
-    .setTitle('API REST Segura')
+    .setTitle('EXAMEN II AIPG')
     .setDescription(
-      `## API REST con autenticación JWT y control de acceso basado en roles (RBAC)
+      `## API REST
       
 Roles del sistema
 - **ADMIN**: Acceso total. Puede eliminar usuarios y promover a ADMIN.
@@ -32,6 +33,9 @@ Flujo de autenticación
       `,
     )
     .setVersion('1.0')
+    .addServer('https://examen-ii-aipg-1.onrender.com')
+    .addServer('http://localhost:3000')
+
     .addBearerAuth(
       {
         type: 'http',
